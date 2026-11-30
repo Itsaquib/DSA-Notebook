@@ -32,3 +32,20 @@ body[data-page="recursion"] .two-column>*{min-width:0}
 /* Give dictionary entries enough room without affecting numeric array lessons. */
 #plan-player .animation-lane:nth-child(2) .array-cell{min-width:80px;flex-basis:88px;max-width:120px}
 #plan-player .animation-lane:nth-child(2) .array-cell b{overflow-wrap:anywhere}
+/* The buffer lab accepts a sequence rather than a single operation. */
+.dynamic-inputs{grid-template-columns:1fr 2fr auto;align-items:end}
+.dynamic-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.dynamic-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#dynamic-player .animation-code{max-height:600px;overflow:auto}
+#dynamic-player .step-variables{overflow-wrap:anywhere}
+body[data-page="dynamic-arrays"] .two-column>*{min-width:0}
+@media(max-width:1100px){.dynamic-inputs{grid-template-columns:1fr}.dynamic-inputs .button{justify-self:start}}
+
+.dynamic-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+/* String fields keep slice bounds together and never expose disabled hidden inputs. */
+.string-inputs{grid-template-columns:1.4fr 1.6fr 1fr;align-items:end}
+.string-slice-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;grid-column:1 / -1}
+.string-inputs [hidden]{display:none}
+body[data-page="strings"] .two-column>*{min-width:0}
+#string-player .animation-code{max-height:520px}
+@media(max-width:760px){.string-inputs{grid-template-columns:1fr}.string-slice-fields{grid-template-columns:1fr}.string-inputs .button{justify-self:start}}

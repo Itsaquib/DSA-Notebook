@@ -13,3 +13,15 @@ Browser checks cover desktop/mobile, timers and player controls, input invalidat
 Run `node tests/problem-solving-check.cjs` for the new lesson’s independent Python answers, exact work-line counts, parser checks, snapshot independence, and all five solved-problem implementations. It also executes the static HTML Python example. The command requires only Node.js and Python 3.
 
 With the same local server and optional Playwright/Chromium prerequisites above, run `node tests/problem-solving-browser.cjs`. It covers both pair-search algorithms, maximum subarray, invalid/empty/all-negative inputs, player controls, quiz/progress/theme persistence, earlier-page initialization, navigation, 390px/320px layouts, and blocked storage. It writes `problem-solving-desktop.png` and `problem-solving-mobile.png` to the operating system’s temporary directory. The main context blocks external requests; HTTP testing does not establish `file://` behavior.
+
+## Dynamic Arrays
+
+Run `node tests/dynamic-arrays-check.cjs` with Node.js and Python 3. It checks 266 sequences against the exact displayed Python class and independent list operations, including outputs, spare slots, shrink thresholds, copies, shifts, writes, allocated slots, peak buffer storage, and mutation code lines. All five solved problems and the HTML usage example also execute against independent answers; invalid indexes and empty pops must fail without mutation.
+
+Using the same local server and Playwright/Chromium prerequisites above, run `node tests/dynamic-arrays-browser.cjs`. It covers all six operations, growth/shrink samples, empty/invalid commands, player controls/timers, the auto-following Python panel, quiz/progress/theme persistence, navigation, previous-player startup, 390px/320px layouts, textarea focus styling, and blocked storage. Screenshots named `dynamic-arrays-desktop.png`, `dynamic-arrays-desktop-player.png`, and `dynamic-arrays-mobile.png` go to the operating system’s temporary directory. External requests are blocked in its main context; direct local-file behavior still needs a browser permitting `file://`.
+
+## Strings
+
+Run `node tests/strings-check.cjs` with Node.js and Python 3. It compares the five exported algorithms with exact displayed Python and independent built-in results, including code-point indexes, negative/default slice bounds, comparison/copy/replacement counts, emoji, combining marks, empty input, and invalid arguments. Both approaches for all five solved problems and the static Python examples execute against independent answers.
+
+Using the same server and Playwright/Chromium prerequisites above, run `node tests/strings-browser.cjs`. It covers all five operations, Unicode results, empty/invalid fields, input invalidation, controls/timers, quiz/progress/theme persistence, navigation, prior-player startup, 390px/320px layouts, text escaping, and blocked storage. Screenshots named `strings-desktop.png`, `strings-desktop-player.png`, and `strings-mobile.png` go to the operating system’s temporary directory. External requests are blocked in its main context; direct `file://` behavior remains a separate manual check.

@@ -7,7 +7,7 @@
       ['recursion', 'Recursion', true], ['problem-solving', 'How to approach a problem', true]
     ] },
     { name: 'Linear structures', note: 'Put data in order. Find your footing.', topics: [
-      ['arrays', 'Arrays', true], ['dynamic-arrays', 'Dynamic arrays'], ['strings', 'Strings'],
+      ['arrays', 'Arrays', true], ['dynamic-arrays', 'Dynamic arrays', true], ['strings', 'Strings', true],
       ['linked-lists', 'Singly, doubly & circular linked lists'], ['stacks', 'Stacks'],
       ['queues', 'Queues'], ['circular-queue', 'Circular queue'], ['deque', 'Deque']
     ] },

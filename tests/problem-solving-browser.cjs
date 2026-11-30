@@ -73,7 +73,7 @@ const path=require('node:path'),os=require('node:os');
   await page.goto(url+file);
   await check(()=>page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);return new Set(ids).size===ids.length}));
   await check(()=>page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.getAttribute('href').slice(1)))));
-  if(file==='index.html')await check(()=>page.locator('[data-ready-count]').textContent().then(s=>s==='5'));
+  if(file==='index.html')await check(()=>page.evaluate(()=>document.querySelector('[data-ready-count]').textContent===String(window.DSA.topics.filter(topic=>topic.ready).length)));
   else await check(()=>page.locator('[data-action="play"]').isEnabled());
  }
  await page.setViewportSize({width:390,height:844});await page.goto(url+'problem-solving.html');

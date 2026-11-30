@@ -63,7 +63,7 @@ Every complete lesson needs:
 - A basic step has `array`, `line`, `caption`, optional `variables`, and index lists `checking`, `changing`, `done`. Optional `metrics` maps labels to values.
 - For multiple memory regions, use `lanes`: each has `label`, `values`, optional `labels`, state index lists, and `emptyMessage`. Optional `ledger` entries have `operation`, `actual`, `charged`, `total`, `bank`.
 - Player roots need `data-stage`, `data-caption`, `data-variables`, `data-code`, `data-counter`, action buttons, `data-speed`, and `data-speed-label`; `data-metrics` and `data-ledger` are optional. Preserve compatibility with earlier lessons when extending the player.
-- Keep pure generators/parsers accessible through the topic's exported namespace for testing. Current exports: `ArrayLesson`, `BigOLesson`, `AmortizedLesson`.
+- Keep pure generators/parsers accessible through the topic's exported namespace for testing. Current exports: `ArrayLesson`, `BigOLesson`, `AmortizedLesson`, `RecursionLesson`, `ProblemSolvingLesson`, `DynamicArrayLesson`, `StringLesson`.
 - Distinguish worst-case, expected, and amortized costs; state initial conditions and input sizes. Count auxiliary space, returned output, and peak live storage explicitly. Separate teaching snapshots from algorithm complexity and simplified models from CPython internals.
 
 ## Finishing a lesson
