@@ -1,0 +1,68 @@
+# Development guide
+
+Read [PROJECT_STATUS.md](PROJECT_STATUS.md) before continuing. It holds changing progress and verification notes; this file holds lasting project rules.
+
+## Purpose and delivery
+
+- Build **DSA Fieldnotes**, a beginner-to-interview DSA notebook using Python examples and simple English. Aim at common interview patterns without inventing company-specific question histories.
+- On each user **“next”**, complete the first unfinished topic in `topics.js` syllabus order, then stop. Arrays was the initial requested exception. Small related topics may share a lesson if all navigation still resolves correctly.
+- Save complete, usable files; never leave placeholders or ask the beginner to fill gaps. End lesson deliveries with file links, testing instructions, and the next topic. If necessary, finish the current file before pausing for “continue”.
+
+## Architecture
+
+The production site is plain HTML/CSS/JavaScript in the repository root. It must work offline by double-clicking `index.html`: no frameworks, installs, build step, server, remote assets, or runtime `fetch` dependency. External problem/reference links may require internet.
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Home page, featured lesson, learning loop, roadmap container |
+| `styles.css` | Shared responsive design, theme variables, lesson/player components |
+| `topics.js` | Complete curriculum and readiness flags; sidebar/search, roadmap, theme, completion storage, previous/next navigation; exports `window.DSA` |
+| `animator.js` | Recorded-step player; exports `window.DSAAnimator` |
+| `<topic-id>.html` | Lesson shell and written sections |
+| `<topic-id>.js` | Actual trace generators, displayed Python, solved/practice data, quiz, page initialization |
+
+- Use classic deferred scripts in order: `topics.js`, `animator.js`, topic script. Existing scripts use IIFEs and `DOMContentLoaded`, not ES modules.
+- Match `body[data-page]` and the topic filename to its ID in `topics.js`. Keep shared containers `sidebar`, `sidebar-scrim`, `topbar`, `lesson-navigation`, `complete-lesson`, and `completion-status`.
+- Registry entries are `[id, title, ready]`; only finished lessons get `true`. Links currently derive from `${id}.html`. Coming-soon entries must not produce broken links.
+- Preserve versioned localStorage keys and graceful storage failures. Completion is user-controlled; quiz answers persist separately. Escape rendered strings with `DSA.escape` or use `textContent`.
+- Preserve the existing Fieldnotes appearance, light/dark themes, mobile sidebar, semantic controls, keyboard access, focus styling, feedback announcements, and reduced-motion support.
+
+## Teaching contract
+
+Explain in this order: **why → labeled picture → animation → simple words → Python**. Use relatable stories, light humor, and small prediction challenges. Define new terms on first use; paragraphs have at most three sentences.
+
+Every complete lesson needs:
+
+1. A real-life hook and real-app use case.
+2. Labeled diagrams, including memory when useful.
+3. Interactive demonstrations of its main operations.
+4. Small dry runs and step-by-step reasoning.
+5. Clean, commented, complete Python.
+6. Time/space table explaining why each bound holds.
+7. Problem clues under “Spot the pattern”.
+8. Five solved interview problems: **2 easy, 2 medium, 1 hard**; statement, hidden hints, brute force → improved approach, code, complexity, and dry run.
+9. Up to ten real, well-known practice problems, sorted by difficulty, with official links.
+10. Mistakes, edge cases, and likely follow-ups.
+11. A speakable 30-second interview explanation.
+12. One-minute revision card and memory trick.
+13. Five-question quiz with immediate explanatory feedback and retry/reset.
+
+## Animation and algorithm standards
+
+- Run the actual algorithm on validated user input. Record independent snapshots; never substitute a fixed demonstration or share mutable arrays between steps.
+- Keep Play, Pause, Next, Back, Reset, speed slider, and editable input. Highlight the matching **1-based Python code line** and give a short caption for each step.
+- Use one legend everywhere: **yellow = checking, red = changing, green = done**. Explain special interpretations such as a ruled-out search region. Handle blank, empty, invalid, and boundary inputs kindly.
+- Editing input invalidates the old run; Reset rewinds the current recording. Pause when the document becomes hidden.
+- A basic step has `array`, `line`, `caption`, optional `variables`, and index lists `checking`, `changing`, `done`. Optional `metrics` maps labels to values.
+- For multiple memory regions, use `lanes`: each has `label`, `values`, optional `labels`, state index lists, and `emptyMessage`. Optional `ledger` entries have `operation`, `actual`, `charged`, `total`, `bank`.
+- Player roots need `data-stage`, `data-caption`, `data-variables`, `data-code`, `data-counter`, action buttons, `data-speed`, and `data-speed-label`; `data-metrics` and `data-ledger` are optional. Preserve compatibility with earlier lessons when extending the player.
+- Keep pure generators/parsers accessible through the topic's exported namespace for testing. Current exports: `ArrayLesson`, `BigOLesson`, `AmortizedLesson`.
+- Distinguish worst-case, expected, and amortized costs; state initial conditions and input sizes. Count auxiliary space, returned output, and peak live storage explicitly. Separate teaching snapshots from algorithm complexity and simplified models from CPython internals.
+
+## Finishing a lesson
+
+- Check changed JavaScript with `node --check`. Check HTML nesting, IDs, anchors, local dependencies, and offline operation.
+- Execute the exact displayed Python against independent answers and edge cases. Compare recorded results, counted work, and code lines with Python execution where applicable.
+- Exercise player controls/timers, validation, quiz retry/persistence, progress, search, theme, and navigation. Recheck affected existing lessons after shared changes. DOM emulation is useful but does not prove browser layout or `file://` storage behavior.
+- Inspect desktop/mobile appearance in a real browser when supported. Report unavailable browser QA honestly; do not claim a visual pass from syntax or DOM tests.
+- Mark the registry entry ready, update home-page availability/featured copy as appropriate, and update `PROJECT_STATUS.md`. Keep unrelated user edits intact. GitHub Pages configuration is optional hosting; local-file support remains mandatory.
