@@ -15,6 +15,7 @@
       this.counter = root.querySelector('[data-counter]');
       this.codeNode = root.querySelector('[data-code]');
       this.metricsNode = root.querySelector('[data-metrics]');
+      this.ledgerNode = root.querySelector('[data-ledger]');
       this.buttons = {};
       root.querySelectorAll('[data-action]').forEach(button => {
         const action = button.dataset.action;
@@ -101,34 +102,49 @@
       this.counter.textContent = `Step ${this.index + 1} of ${this.steps.length} · ${this.playing ? 'Playing' : this.index === this.steps.length - 1 ? 'Finished' : 'Paused'}`;
     }
 
+    renderCells(container, values, state = {}) {
+      if (!values.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-array';
+        empty.textContent = state.emptyMessage || '[ ] — an empty array. No boxes yet.';
+        container.append(empty);
+      }
+      values.forEach((value, index) => {
+        const cell = document.createElement('div'); cell.className = 'array-cell';
+        let status = '';
+        if (state.done?.includes(index)) status = 'done';
+        if (state.checking?.includes(index)) status = 'checking';
+        if (state.changing?.includes(index)) status = 'changing';
+        if (status) cell.classList.add(status);
+        const label = document.createElement('small');
+        label.textContent = state.labels?.[index] ?? `index ${index}`;
+        const item = document.createElement('b'); item.textContent = value === null ? '·' : String(value);
+        const stateLabel = document.createElement('small'); stateLabel.className = 'cell-state';
+        stateLabel.textContent = status;
+        cell.append(label, item, stateLabel); container.append(cell);
+      });
+    }
+
     render() {
       const step = this.steps[this.index];
       this.stage.replaceChildren();
       if (this.metricsNode) this.metricsNode.replaceChildren();
+      if (this.ledgerNode) this.ledgerNode.replaceChildren();
       if (!step) {
         this.caption.textContent = this.root.dataset.emptyCaption || 'Enter an array and build a run to begin.';
         this.variables.textContent = '';
         this.counter.textContent = 'No run loaded';
         this.updateButtons(); return;
       }
-      if (!step.array.length) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-array'; empty.textContent = '[ ] — an empty array. No boxes yet.';
-        this.stage.append(empty);
-      }
-      step.array.forEach((value, index) => {
-        const cell = document.createElement('div'); cell.className = 'array-cell';
-        let state = '';
-        if (step.done?.includes(index)) state = 'done';
-        if (step.checking?.includes(index)) state = 'checking';
-        if (step.changing?.includes(index)) state = 'changing';
-        if (state) cell.classList.add(state);
-        const label = document.createElement('small'); label.textContent = `index ${index}`;
-        const item = document.createElement('b'); item.textContent = value === null ? '·' : String(value);
-        const stateLabel = document.createElement('small'); stateLabel.className = 'cell-state';
-        stateLabel.textContent = state;
-        cell.append(label, item, stateLabel); this.stage.append(cell);
-      });
+      this.stage.classList.toggle('multi-stage', Boolean(step.lanes));
+      if (step.lanes) {
+        step.lanes.forEach(lane => {
+          const group = document.createElement('div'); group.className = 'animation-lane';
+          const heading = document.createElement('p'); heading.className = 'lane-heading'; heading.textContent = lane.label;
+          const row = document.createElement('div'); row.className = 'array-stage';
+          this.renderCells(row, lane.values, lane); group.append(heading, row); this.stage.append(group);
+        });
+      } else this.renderCells(this.stage, step.array, step);
       this.caption.textContent = step.caption;
       this.variables.textContent = step.variables || '';
       if (this.metricsNode && step.metrics) {
@@ -137,6 +153,19 @@
           const name = document.createElement('small'); name.textContent = label;
           const item = document.createElement('strong'); item.textContent = String(value);
           metric.append(name, item); this.metricsNode.append(metric);
+        });
+      }
+      if (this.ledgerNode) {
+        if (!step.ledger?.length) {
+          const row = document.createElement('tr'), cell = document.createElement('td');
+          cell.setAttribute('colspan', '5'); cell.textContent = 'Completed operations will appear here.';
+          row.append(cell); this.ledgerNode.append(row);
+        } else step.ledger.forEach(entry => {
+          const row = document.createElement('tr');
+          [entry.operation, entry.actual, entry.charged, entry.total, entry.bank].forEach(value => {
+            const cell = document.createElement('td'); cell.textContent = String(value); row.append(cell);
+          });
+          this.ledgerNode.append(row);
         });
       }
       this.updateCounter();

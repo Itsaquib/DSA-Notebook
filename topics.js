@@ -3,7 +3,7 @@
   'use strict';
   const groups = [
     { name: 'Basics', note: 'Learn how to think about a problem.', topics: [
-      ['big-o', 'Time & space complexity (Big-O)', true], ['amortized-analysis', 'Amortized analysis'],
+      ['big-o', 'Time & space complexity (Big-O)', true], ['amortized-analysis', 'Amortized analysis', true],
       ['recursion', 'Recursion'], ['problem-solving', 'How to approach a problem']
     ] },
     { name: 'Linear structures', note: 'Put data in order. Find your footing.', topics: [
