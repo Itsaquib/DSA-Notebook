@@ -6,6 +6,8 @@ Updated: 2026-12-01. Development rules and lesson requirements are in [AGENTS.md
 
 **3 of 99 lessons complete; 96 remain. Next curriculum lesson: Recursion.**
 
+Repository handoff files are established. The session-continuity policy is recorded in `AGENTS.md`; this documentation task did not change site behavior or curriculum progress.
+
 | Completed lesson | Implemented content |
 | --- | --- |
 | `arrays.html` / `arrays.js` | Access, update, traversal, search, insert, delete; fixed-array/Python-list memory distinction |
@@ -27,7 +29,7 @@ All three have the full teaching contract, five solved problems, ten practice li
 - **71 new + 78 earlier DOM/control checks** passed, including compatibility with Big-O/Arrays. The player's earlier Pause/Finished status-label bug is resolved.
 - **Visual browser QA remains unverified.** Earlier browser discovery lacked an access host; native Chrome inspection stopped because tooling could not reliably verify its current URL. These were tooling limitations, not diagnosed site failures.
 - Actual desktop/mobile rendering and cross-page persistence under `file://` still need real-browser verification. Storage-blocked fallback paths passed emulated checks; that is not an actual-browser persistence guarantee.
-- There is no committed automated test suite or package/build configuration. QA harnesses are temporary and may disappear:
+- There is no committed automated test suite or package/build configuration. These Windows scratch files are outside the repository, may disappear, and are not available by default in cloud sessions; recreate portable checks when absent:
   - `%TEMP%\dsa-big-o-qa-HohTYB\dom-check.cjs`
   - `%TEMP%\dsa-amortized-qa-4wnpHT\dom-amortized.cjs` (reuses the preceding harness)
   - `%TEMP%\dsa-amortized-qa-4wnpHT\cases.json` (exact Python/examples and trace test data)

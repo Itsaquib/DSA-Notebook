@@ -1,6 +1,13 @@
 # Development guide
 
-Read [PROJECT_STATUS.md](PROJECT_STATUS.md) before continuing. It holds changing progress and verification notes; this file holds lasting project rules.
+This file holds lasting project rules; [PROJECT_STATUS.md](PROJECT_STATUS.md) holds changing progress and handoff notes.
+
+## Session continuity
+
+- At the beginning of every new session, local or cloud, read `PROJECT_STATUS.md` before planning or changing the project.
+- After completing each development task, update `PROJECT_STATUS.md` with completed work, important decisions, pending tasks, known issues, and relevant verification results.
+- Keep context concise, accurate, and current. Replace stale statements rather than accumulating a session log; avoid repeating this guide or the full syllabus.
+- Maintain both handoff files in the repository for continuity across local and cloud Codex sessions. Prefer repository-relative paths and identify platform-specific limitations; do not assume previous chat history, temporary files, or tools are available.
 
 ## Purpose and delivery
 
@@ -65,4 +72,4 @@ Every complete lesson needs:
 - Execute the exact displayed Python against independent answers and edge cases. Compare recorded results, counted work, and code lines with Python execution where applicable.
 - Exercise player controls/timers, validation, quiz retry/persistence, progress, search, theme, and navigation. Recheck affected existing lessons after shared changes. DOM emulation is useful but does not prove browser layout or `file://` storage behavior.
 - Inspect desktop/mobile appearance in a real browser when supported. Report unavailable browser QA honestly; do not claim a visual pass from syntax or DOM tests.
-- Mark the registry entry ready, update home-page availability/featured copy as appropriate, and update `PROJECT_STATUS.md`. Keep unrelated user edits intact. GitHub Pages configuration is optional hosting; local-file support remains mandatory.
+- Mark the registry entry ready and update home-page availability/featured copy as appropriate. Keep unrelated user edits intact. GitHub Pages configuration is optional hosting; local-file support remains mandatory.
