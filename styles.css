@@ -25,3 +25,10 @@
 @media(max-width:1100px){.amortized-inputs{grid-template-columns:1fr 1.4fr}.amortized-player .animation-grid{grid-template-columns:1fr}.amortized-player .animation-stage{border-right:0;border-bottom:1px solid var(--line)}.amortized-player .animation-code{max-height:420px}.method-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.amortized-inputs .array-field{grid-column:1 / -1}.amortized-inputs{grid-template-columns:1fr 1fr}.ledger-wrap{padding:0 14px 16px}.cost-spikes{gap:6px}.animation-lane .array-cell{min-width:35px;flex-basis:35px}.amortized-player .code-line{font-size:.875rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Recursion frames contain function names rather than single numeric slots. */
+#recursion-player .animation-lane:nth-child(2) .array-cell{min-width:100px;flex-basis:110px;max-width:150px}
+#recursion-player .animation-lane:nth-child(2) .array-cell b{overflow-wrap:anywhere}
+body[data-page="recursion"] .two-column>*{min-width:0}
+/* Give dictionary entries enough room without affecting numeric array lessons. */
+#plan-player .animation-lane:nth-child(2) .array-cell{min-width:80px;flex-basis:88px;max-width:120px}
+#plan-player .animation-lane:nth-child(2) .array-cell b{overflow-wrap:anywhere}

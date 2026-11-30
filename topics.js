@@ -4,7 +4,7 @@
   const groups = [
     { name: 'Basics', note: 'Learn how to think about a problem.', topics: [
       ['big-o', 'Time & space complexity (Big-O)', true], ['amortized-analysis', 'Amortized analysis', true],
-      ['recursion', 'Recursion'], ['problem-solving', 'How to approach a problem']
+      ['recursion', 'Recursion', true], ['problem-solving', 'How to approach a problem', true]
     ] },
     { name: 'Linear structures', note: 'Put data in order. Find your footing.', topics: [
       ['arrays', 'Arrays', true], ['dynamic-arrays', 'Dynamic arrays'], ['strings', 'Strings'],

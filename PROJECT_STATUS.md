@@ -4,40 +4,43 @@ Updated: 2026-12-01. Development rules and lesson requirements are in [AGENTS.md
 
 ## Current position
 
-**3 of 99 lessons complete; 96 remain. Next curriculum lesson: Recursion.**
-
-Repository handoff files are established. The session-continuity policy is recorded in `AGENTS.md`; this documentation task did not change site behavior or curriculum progress.
+**5 of 99 lessons complete; 94 remain. Next curriculum lesson: Dynamic arrays.**
 
 | Completed lesson | Implemented content |
 | --- | --- |
 | `arrays.html` / `arrays.js` | Access, update, traversal, search, insert, delete; fixed-array/Python-list memory distinction |
-| `big-o.html` / `big-o.js` | Six demos: direct read, sum, binary search, pairs, copy, sequential scans; growth comparison and space reasoning |
-| `amortized-analysis.html` / `amortized-analysis.js` | Doubling array, binary counter, two-stack queue; credit ledger; aggregate/accounting/potential proofs |
+| `big-o.html` / `big-o.js` | Six operation-count demos, growth comparison, space reasoning |
+| `amortized-analysis.html` / `amortized-analysis.js` | Doubling array, binary counter, two-stack queue; ledger; aggregate/accounting/potential proofs |
+| `recursion.html` / `recursion.js` | Factorial, index-based list sum, branching Fibonacci; call frames, base cases, termination, unwinding, time versus live depth |
+| `problem-solving.html` / `problem-solving.js` | Brute-force / dictionary Two Sum and maximum-subarray traces; clarify → example → baseline → bottleneck → improve/prove → test |
 
-All three have the full teaching contract, five solved problems, ten practice links, quiz, and completion control. The shared home, nine-chapter roadmap, search, themes, progress, and mobile navigation are implemented.
+All five have the teaching contract, five solved problems, ten practice links, quiz, and completion control. Problem Solving covers contracts, examples, baselines, bottlenecks, invariants, termination, independent oracles, and testing properties. Its solved problems are Two Sum, Stock Profit, Longest Unique Substring, Product Except Self, and Trapping Rain Water. Home availability and featured lesson now include Problem Solving; its pure API is `window.ProblemSolvingLesson`.
 
 ## Decisions to preserve
 
-- Amortized array model starts empty with capacity 1 and doubles when full. Counter units are copied references + new writes; initialization is excluded and explained. Charge 3 per append; boundary potential is `2*size - capacity + 1`. This is not CPython’s exact allocation policy.
-- Binary counter starts at zero, uses fixed-width slots, wraps on overflow, and counts flips. Queue starts empty, transfers incoming only when outgoing is empty, and counts internal stack actions; charges are 3 per push and 1 per pop. Its removed-value log is output, not another queue stack.
-- `.github/workflows/static.yml` deploys the repository root to GitHub Pages on pushes to `main` or manual dispatch. Deployment URL/status was not checked; no hosting action is needed for normal local development.
+- Production stays offline plain HTML/CSS/JS, with no build or runtime dependencies. Optional developer checks live in `tests/`; see `tests/README.md`.
+- Problem Solving accepts up to 12 integers from -99 to 99; targets range from -198 to 198. Two Sum returns any pair of distinct original indexes, or None (an extension beyond the official one-solution guarantee). Check before storing to prevent index reuse; duplicate-value overwrites preserve validity. Maximum subarray requires a nonempty segment, returns None for empty input, and initializes from the first item. Dictionary cost is expected, with worst-case degradation disclosed; operation counters count different named units, not runtime.
+- Recursion demos cap integer n and list length at 10. Frame counts include displayed wrappers, exclude interpreter callers, and count only live calls for peak space. Scalar arithmetic uses a fixed-size-value model; Python large-integer costs and animation recording overhead are disclosed. Frames wrap in reading order; CSS changes are scoped to Recursion.
+- Amortized array starts empty with capacity 1 and doubles when full. Counter units are copied references + new writes; initialization is excluded. Charge 3 per append; boundary potential is `2*size - capacity + 1`. This is not CPython’s allocation policy.
+- Binary counter starts at zero, uses fixed-width slots, wraps on overflow, and counts flips. Queue starts empty, transfers incoming only when outgoing is empty, counts internal stack actions, and charges 3 per push / 1 per pop. Removed-value log is output.
+- `.github/workflows/static.yml` deploys the repository root to GitHub Pages on `main` pushes or manual dispatch. Deployment was not checked; no hosting action is needed for local development.
 
 ## Validation and known gaps
 
-- Latest implementation checks passed: all JavaScript syntax, HTML nesting/unique IDs/anchors/local dependencies, and basic CSS/offline dependency checks.
-- **613 amortized traces** matched Python results, counted work, and code lines; **26,856 Python checks** covered examples and edge/random cases. Credit invariants passed JavaScript checks.
-- **71 new + 78 earlier DOM/control checks** passed, including compatibility with Big-O/Arrays. The player's earlier Pause/Finished status-label bug is resolved.
-- **Visual browser QA remains unverified.** Earlier browser discovery lacked an access host; native Chrome inspection stopped because tooling could not reliably verify its current URL. These were tooling limitations, not diagnosed site failures.
-- Actual desktop/mobile rendering and cross-page persistence under `file://` still need real-browser verification. Storage-blocked fallback paths passed emulated checks; that is not an actual-browser persistence guarantee.
-- There is no committed automated test suite or package/build configuration. These Windows scratch files are outside the repository, may disappear, and are not available by default in cloud sessions; recreate portable checks when absent:
-  - `%TEMP%\dsa-big-o-qa-HohTYB\dom-check.cjs`
-  - `%TEMP%\dsa-amortized-qa-4wnpHT\dom-amortized.cjs` (reuses the preceding harness)
-  - `%TEMP%\dsa-amortized-qa-4wnpHT\cases.json` (exact Python/examples and trace test data)
+- Current checks passed: all JavaScript syntax, HTML nesting/unique IDs/anchors/local dependencies, and `git diff --check`.
+- `node tests/problem-solving-check.cjs`: **492 traces**, **61,781 JavaScript invariants**, parser rejection checks, and **11,141 independent Python checks** passed. Executes exact displayed Python, compares counted Python lines and independent brute-force/level-fill oracles, and checks all five solved problems including exhaustive small unique-substring cases. The static HTML Python example is also executed.
+- `node tests/problem-solving-browser.cjs`: **55 Chromium checks** passed with external requests blocked in the main context, including all six pages’ local anchors/IDs, all five players’ initialization, home count, duplicate-index handling, no-answer/empty/all-negative inputs, controls/timers, quiz retry/persistence, completion, theme, search, navigation, mobile sidebar, 390px/320px overflow checks, and blocked-storage fallback. Desktop and mobile screenshots inspected.
+- `node tests/recursion-check.cjs`: **132 traces**, **14,012 JavaScript invariants**, parser rejection checks, and **2,770 independent Python checks** passed. Exact exported Python is executed against independent answers, call/peak counts, and arithmetic line counts. Both approaches for each solved problem cover edge cases; N-Queens covers n = 1..6.
+- `node tests/recursion-browser.cjs`: **40 Chromium checks** passed through a local HTTP server with external requests blocked. Covers desktop/mobile, controls/timers, input invalidation, quiz retry/persistence, completion, theme, search, navigation, previous-player initialization, and blocked-storage fallback. No page JavaScript errors. Desktop (1440px) and mobile (390px) screenshots inspected; mobile diagram overflow was fixed with scoped CSS.
+- **Direct `file://` QA remains unverified:** managed Chromium rejects local-file navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`. HTTP persistence tests do not establish cross-file localStorage behavior. Repeat manual local-file checks in a browser permitting local files. Other browser engines and older lessons’ full visual QA remain unrun.
+- Historical checks from the previous session: 613 amortized traces, 26,856 Python checks, and 149 DOM checks passed; those temporary Windows harnesses are unavailable here. The earlier Pause/Finished label defect is resolved. New Recursion checks are retained in the repository as portable source files, without production dependencies.
 
 ## Resume checklist
 
-1. On “next”, create complete `recursion.html` and `recursion.js`. Cover base cases (stopping rules), recursive calls, call frames, return unwinding, termination, and stack-space costs. Reuse labeled lanes for the call stack where suitable.
-2. Then continue **How to approach a problem → Dynamic arrays → Strings**, skipping completed Arrays. Follow the remaining registry order and the finishing checklist in `AGENTS.md`.
-3. Resolve the browser QA gaps when supported tooling is available. Consider moving useful temporary regression checks into a portable tracked harness without adding production dependencies.
+1. On “next”, build the complete **Dynamic arrays** lesson (`dynamic-arrays.html` / `dynamic-arrays.js`), building on Arrays and the amortized doubling model without conflating it with CPython allocation policy.
+2. Then continue **Strings**, following registry order.
+3. Manually verify local-file behavior and cross-page storage in a browser that allows `file://`. Extend portable regression coverage when changing earlier lessons or shared behavior.
 
-Quick manual smoke test: double-click `index.html`. Arrays can insert/delete custom values; Big-O’s pair demo on `[2,2,7,9]` ends with 6 comparisons and 1 match. Amortized’s default eight appends end with 15 counted units and 9 credits left; its default counter takes 15 flips, and its queue sample takes 12 internal stack actions.
+Quick Problem Solving smoke test: open `index.html` and its featured lesson. Both Two Sum methods return [0,1] on [3,3], target 6, and None on [3]. On [1,2,3,4], target 20, brute force counts 6 pair checks; dictionary counts 4 membership checks. Maximum subarray on [-5,-2] returns -2 and on [] returns None. Editing clears a run; Reset rewinds it.
+
+Recursion smoke test: open Recursion, and run factorial(4): result 24, 5 calls, 5 peak frames, 4 multiplications. Sum `[3,-2,5]`: result 6, 5 calls/peak frames (including wrapper), 3 additions. Fibonacci(4): result 3, 9 calls, 4 peak frames, 4 additions. Confirm editing clears a run and Reset rewinds it.
