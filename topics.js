@@ -8,7 +8,7 @@
     ] },
     { name: 'Linear structures', note: 'Put data in order. Find your footing.', topics: [
       ['arrays', 'Arrays', true], ['dynamic-arrays', 'Dynamic arrays', true], ['strings', 'Strings', true],
-      ['linked-lists', 'Singly, doubly & circular linked lists'], ['stacks', 'Stacks'],
+      ['linked-lists', 'Singly, doubly & circular linked lists', true], ['stacks', 'Stacks'],
       ['queues', 'Queues'], ['circular-queue', 'Circular queue'], ['deque', 'Deque']
     ] },
     { name: 'Hashing', note: 'Find things without checking every drawer.', topics: [
