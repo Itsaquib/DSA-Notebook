@@ -8,24 +8,24 @@
     ] },
     { name: 'Linear structures', note: 'Put data in order. Find your footing.', topics: [
       ['arrays', 'Arrays', true], ['dynamic-arrays', 'Dynamic arrays', true], ['strings', 'Strings', true],
-      ['linked-lists', 'Singly, doubly & circular linked lists', true], ['stacks', 'Stacks'],
-      ['queues', 'Queues'], ['circular-queue', 'Circular queue'], ['deque', 'Deque']
+      ['linked-lists', 'Singly, doubly & circular linked lists', true], ['stacks', 'Stacks', true],
+      ['queues', 'Queues', true], ['circular-queue', 'Circular queue', true], ['deque', 'Deque', true]
     ] },
     { name: 'Hashing', note: 'Find things without checking every drawer.', topics: [
-      ['hash-tables', 'Hash tables & collision handling'], ['maps', 'Maps'], ['sets', 'Sets']
+      ['hash-tables', 'Hash tables & collision handling', true], ['maps', 'Maps', true], ['sets', 'Sets', true]
     ] },
     { name: 'Searching & sorting', note: 'Find the needle. Organize the haystack.', topics: [
-      ['linear-search', 'Linear search'], ['binary-search', 'Binary search'],
-      ['binary-search-answer', 'Binary search on the answer'], ['bubble-sort', 'Bubble sort'],
-      ['selection-sort', 'Selection sort'], ['insertion-sort', 'Insertion sort'],
-      ['merge-sort', 'Merge sort'], ['quick-sort', 'Quicksort'], ['heap-sort', 'Heapsort'],
-      ['counting-sort', 'Counting sort'], ['radix-sort', 'Radix sort'], ['bucket-sort', 'Bucket sort'],
-      ['quickselect', 'Quickselect']
+      ['linear-search', 'Linear search', true], ['binary-search', 'Binary search', true],
+      ['binary-search-answer', 'Binary search on the answer', true], ['bubble-sort', 'Bubble sort', true],
+      ['selection-sort', 'Selection sort', true], ['insertion-sort', 'Insertion sort', true],
+      ['merge-sort', 'Merge sort', true], ['quick-sort', 'Quicksort', true], ['heap-sort', 'Heapsort', true],
+      ['counting-sort', 'Counting sort', true], ['radix-sort', 'Radix sort', true], ['bucket-sort', 'Bucket sort', true],
+      ['quickselect', 'Quickselect', true]
     ] },
     { name: 'Trees', note: 'Meet data with branches.', topics: [
-      ['binary-trees', 'Binary trees & traversals'], ['bst', 'Binary search trees'],
-      ['avl', 'AVL trees'], ['red-black', 'Red-Black trees'], ['b-trees', 'B & B+ trees'],
-      ['heaps', 'Heaps & priority queues'], ['tries', 'Tries'],
+      ['binary-trees', 'Binary trees & traversals', true], ['bst', 'Binary search trees', true],
+      ['avl', 'AVL trees', true], ['red-black', 'Red-Black trees', true], ['b-trees', 'B & B+ trees', true],
+      ['heaps', 'Heaps & priority queues', true], ['tries', 'Tries'],
       ['segment-tree', 'Segment tree'], ['fenwick-tree', 'Fenwick tree']
     ] },
     { name: 'Graphs', note: 'Connect cities, friends, and ideas.', topics: [

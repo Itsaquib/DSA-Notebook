@@ -64,3 +64,99 @@ body[data-page="strings"] .two-column>*{min-width:0}
 body[data-page="linked-lists"] .two-column>*{min-width:0}
 @media(max-width:1100px){#linked-player .animation-grid{grid-template-columns:1fr}#linked-player .animation-stage{border-right:0;border-bottom:1px solid var(--line)}}
 @media(max-width:760px){.linked-inputs{grid-template-columns:1fr}.linked-inputs .button{justify-self:start}.ll-memory{padding:24px 8px}.ll-node{width:140px}.ll-cards{gap:34px 16px}}
+/* Stack interface is vertical; the following lane shows representation/input separately. */
+.stack-inputs{grid-template-columns:1fr 1fr;align-items:end}.stack-command-field{grid-column:1 / -1}.stack-inputs [hidden]{display:none}
+.stack-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.stack-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.stack-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#stack-player .animation-lane:first-child>.array-stage{flex-direction:column-reverse;align-items:center;gap:5px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:8px 12px 12px;min-height:65px}
+#stack-player .animation-lane:first-child .array-cell{flex:none;min-width:130px;width:170px;max-width:100%}
+#stack-player .animation-lane:nth-child(2) .array-cell{min-width:60px;flex-basis:70px;max-width:130px}
+#stack-player .animation-lane:nth-child(2) .array-cell b{white-space:pre-line;font-size:.85rem}
+#stack-player .animation-code{max-height:620px}#stack-player .step-variables{overflow-wrap:anywhere}
+body[data-page="stacks"] .two-column>*{min-width:0}
+@media(max-width:760px){.stack-inputs{grid-template-columns:1fr}.stack-inputs .button{justify-self:start}}
+/* FIFO interface reads front-to-rear; storage/input and result lanes remain separate. */
+.queue-inputs{grid-template-columns:1fr 1fr;align-items:end}.queue-wide-field{grid-column:1 / -1}.queue-inputs [hidden]{display:none}
+.queue-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.queue-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.queue-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#queue-player .animation-lane:first-child>.array-stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;min-height:90px}
+#queue-player .animation-lane:first-child .array-cell{min-width:48px;flex-basis:48px;max-width:80px}
+#queue-player .animation-lane:nth-child(2) .array-cell{min-width:55px;flex-basis:65px;max-width:130px}
+#queue-player .animation-lane:nth-child(2) .array-cell b{white-space:pre-line;font-size:.85rem}
+#queue-player .animation-code{max-height:620px}#queue-player .step-variables{overflow-wrap:anywhere}
+body[data-page="queues"] .two-column>*{min-width:0}
+@media(max-width:760px){.queue-inputs{grid-template-columns:1fr}.queue-inputs .button{justify-self:start}}
+
+/* Circular queue: physical indices and logical order share one fixed array. */
+.circular-picture{display:block;width:100%;max-width:360px;height:auto;margin:12px auto;color:var(--primary)}
+.ring-path{fill:none;stroke:currentColor;stroke-width:3}.ring-slot rect{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.ring-head rect{stroke:var(--primary);stroke-width:3}.ring-slot text{fill:var(--ink);text-anchor:middle;font:700 22px Consolas,monospace}
+.ring-slot .ring-index{font:12px 'Segoe UI',system-ui,sans-serif}.ring-note{fill:var(--muted);text-anchor:middle;font:13px Consolas,monospace}
+.circular-inputs{grid-template-columns:1fr 1fr;align-items:end}.circular-wide-field{grid-column:1 / -1}.circular-inputs [hidden]{display:none}
+.circular-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.circular-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.circular-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#circular-player .animation-lane:first-child>.array-stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;min-height:90px}
+#circular-player .animation-lane:first-child .array-cell{min-width:72px;flex-basis:72px;max-width:106px}
+#circular-player .animation-lane:first-child .array-cell>small:first-child{min-height:30px;white-space:normal;overflow-wrap:anywhere}
+#circular-player .animation-code{max-height:620px}#circular-player .step-variables{overflow-wrap:anywhere}
+body[data-page="circular-queue"] .two-column>*{min-width:0}
+@media(max-width:760px){.circular-inputs{grid-template-columns:1fr}.circular-inputs .button{justify-self:start}}
+
+/* Deque endpoint views stay local to this lesson. */
+.deque-inputs{grid-template-columns:1fr 1fr;align-items:end}.deque-wide-field{grid-column:1 / -1}.deque-inputs [hidden]{display:none}
+.deque-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.deque-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.deque-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#deque-player .animation-lane:first-child>.array-stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;min-height:90px}
+#deque-player .array-cell{min-width:66px;flex-basis:72px;max-width:110px}#deque-player .array-cell>small:first-child{min-height:28px;white-space:normal;overflow-wrap:anywhere}
+#deque-player .animation-lane:last-child .array-cell b{white-space:normal;overflow-wrap:anywhere;font-size:.85rem}
+#deque-player .animation-code{max-height:620px}#deque-player .step-variables{overflow-wrap:anywhere}
+body[data-page="deque"] .two-column>*{min-width:0}
+@media(max-width:760px){.deque-inputs{grid-template-columns:1fr}.deque-inputs .button{justify-self:start}}
+
+/* Hash tables: buckets may hold several full key/value pairs. */
+.hash-inputs{grid-template-columns:1fr 1fr;align-items:end}.hash-wide-field{grid-column:1 / -1}
+.hash-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.hash-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.hash-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#hash-player .animation-lane:first-child>.array-stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;min-height:90px}
+#hash-player .array-cell{min-width:76px;flex-basis:82px;max-width:144px}#hash-player .array-cell b{white-space:pre-line;overflow-wrap:anywhere;font-size:.85rem}
+#hash-player .array-cell>small:first-child{min-height:25px;white-space:normal;overflow-wrap:anywhere}#hash-player .animation-lane:last-child .array-cell b{white-space:normal}
+#hash-player .animation-code{max-height:620px}#hash-player .step-variables{overflow-wrap:anywhere}
+body[data-page="hash-tables"] .two-column>*{min-width:0}
+@media(max-width:760px){.hash-inputs{grid-template-columns:1fr}.hash-inputs .button{justify-self:start}}
+
+/* Maps show logical string-key associations, never simulated physical hash slots. */
+.maps-inputs{grid-template-columns:1fr 1fr;align-items:end}.maps-wide-field{grid-column:1 / -1}.maps-inputs [hidden]{display:none}
+.maps-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.maps-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.maps-examples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+#maps-player .animation-lane:first-child>.array-stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;min-height:90px}
+#maps-player .array-cell{min-width:76px;flex-basis:88px;max-width:160px}#maps-player .array-cell>small:first-child{min-height:28px;white-space:normal;overflow-wrap:anywhere}
+#maps-player .array-cell b{white-space:normal;overflow-wrap:anywhere}#maps-player .animation-lane:last-child .array-cell b{font-size:.85rem}
+#maps-player .animation-code{max-height:620px}#maps-player .step-variables{overflow-wrap:anywhere}
+body[data-page="maps"] .two-column>*{min-width:0}
+@media(max-width:760px){.maps-inputs{grid-template-columns:1fr}.maps-inputs .button{justify-self:start}}
+
+/* Shared controls for Sets, searching and Bubble sort; earlier lesson players are unchanged. */
+.batch-inputs{grid-template-columns:1fr 1fr;align-items:end}.batch-wide-field{grid-column:1 / -1}.batch-inputs [hidden]{display:none}
+.batch-inputs textarea{width:100%;min-height:86px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.batch-inputs textarea:focus-visible{outline:3px solid var(--primary);outline-offset:4px}.batch-samples{display:flex;gap:10px;flex-wrap:wrap;padding:0 20px 15px}
+.batch-player .animation-lane:first-child>.array-stage{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;min-height:90px}
+.batch-player .array-cell{min-width:58px;flex-basis:68px;max-width:140px}.batch-player .array-cell b{white-space:pre-line;overflow-wrap:anywhere;font-size:.9rem}
+.batch-player .array-cell>small:first-child{min-height:26px;white-space:normal;overflow-wrap:anywhere}.batch-player .animation-code{max-height:620px}.batch-player .step-variables{overflow-wrap:anywhere}
+#sets-player .animation-lane:nth-child(3) .array-cell{min-width:90px;flex-basis:100px}
+#binary-search-answer-player .animation-lane:nth-child(2) .array-cell{min-width:100px;flex-basis:110px}
+.batch-lesson .two-column>*{min-width:0}
+@media(max-width:760px){.batch-inputs{grid-template-columns:1fr}.batch-inputs .button{justify-self:start}}
+/* Binary-tree edges follow child references on an independently scrollable board. */
+.tree-viewport{width:100%;min-width:0;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt)}
+.tree-viewport:focus-visible{outline:3px solid var(--primary);outline-offset:3px}.tree-board{position:relative;min-width:280px}
+.tree-board>svg{position:absolute;inset:0;pointer-events:none}.tree-board line{stroke:var(--muted);stroke-width:2}.tree-board text{fill:var(--muted);font:12px Consolas,monospace}
+.tree-node{position:absolute;width:60px;height:54px;border:2px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink)}
+.tree-node small{font-size:.7rem;line-height:1.2}.tree-node b{font:700 1rem Consolas,monospace}.tree-node.done{background:var(--done);border-color:var(--done-border)}.tree-node.checking{background:var(--check);border-color:var(--check-border)}
+.distribution-lesson .lesson-section>p{overflow-wrap:anywhere}
+/* Ordered-tree pages and priority arrays share a diagram without changing older views. */
+.ordered-node{position:absolute;height:66px;padding:4px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ordered-node>small{font-size:.65rem;line-height:1.2}.ordered-node>b{font:700 .9rem/1.05 Consolas,monospace;max-width:100%;overflow-wrap:anywhere}.ordered-node .ordered-meta{font-size:.62rem;margin-top:3px}
+.ordered-node.checking{background:var(--check);border-color:var(--check-border)}.ordered-node.changing{background:var(--change);border-color:var(--change-border)}.ordered-node.done{background:var(--done);border-color:var(--done-border)}
+.ordered-node[data-color="red"] .ordered-meta{background:var(--change);color:var(--change-border);border:1px solid var(--change-border);border-radius:4px;padding:0 4px}
+.ordered-node[data-color="black"] .ordered-meta{background:var(--code);color:var(--code-ink);border:1px solid var(--code-muted);border-radius:4px;padding:0 4px}
+.ordered-lesson .lesson-section>p,.ordered-lesson .lane-heading{overflow-wrap:anywhere}

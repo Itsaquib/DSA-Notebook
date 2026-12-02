@@ -61,13 +61,13 @@ const path=require('node:path'),os=require('node:os');
  await page.goto(url+'strings.html');await check(()=>page.locator('html').getAttribute('data-theme').then(s=>s===theme));
  await page.goto(url+'linked-lists.html');await check(()=>page.locator('#complete-lesson').getAttribute('aria-pressed').then(s=>s==='true'));
  await check(()=>page.locator('#lesson-navigation a[href="strings.html"]').count().then(n=>n===1));
- await check(()=>page.locator('#lesson-navigation').textContent().then(s=>s.includes('Stacks')&&s.includes('Coming soon')));
+ await check(()=>page.locator('#lesson-navigation a[href="stacks.html"]').count().then(n=>n===1));
  await page.locator('#topic-search').fill('linked lists');await check(()=>page.locator('#topic-list a.topic-link').count().then(n=>n===1));await page.locator('#topic-search').fill('');
  for(const file of ['index.html','arrays.html','big-o.html','amortized-analysis.html','recursion.html','problem-solving.html','dynamic-arrays.html','strings.html','linked-lists.html']){
   await page.goto(url+file);
   await check(()=>page.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);return new Set(ids).size===ids.length}));
   await check(()=>page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.getAttribute('href').slice(1)))));
-  if(file==='index.html')await check(()=>page.locator('[data-ready-count]').textContent().then(s=>s==='8'));else await check(()=>page.locator('[data-action="play"]').isEnabled());
+  if(file==='index.html')await check(()=>page.evaluate(()=>document.querySelector('[data-ready-count]').textContent===String(window.DSA.topics.filter(topic=>topic.ready).length)));else await check(()=>page.locator('[data-action="play"]').isEnabled());
  }
  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(os.tmpdir(),'linked-lists-desktop.png')});
  await page.locator('#linked-double-example').click();await finish();await page.locator('#linked-player').screenshot({path:path.join(os.tmpdir(),'linked-lists-desktop-player.png')});
