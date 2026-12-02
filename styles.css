@@ -160,3 +160,13 @@ body[data-page="maps"] .two-column>*{min-width:0}
 .ordered-node[data-color="red"] .ordered-meta{background:var(--change);color:var(--change-border);border:1px solid var(--change-border);border-radius:4px;padding:0 4px}
 .ordered-node[data-color="black"] .ordered-meta{background:var(--code);color:var(--code-ink);border:1px solid var(--code-muted);border-radius:4px;padding:0 4px}
 .ordered-lesson .lesson-section>p,.ordered-lesson .lane-heading{overflow-wrap:anywhere}
+/* Prefix/range/graph diagrams scroll independently of the lesson page. */
+.structure-panel{width:100%;min-width:0;margin-bottom:18px}.structure-panel>.lane-heading{font-size:.9rem;color:var(--muted);line-height:1.5}
+.structure-viewport{width:100%;max-height:450px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt)}
+.structure-viewport:focus-visible{outline:3px solid var(--primary);outline-offset:3px}.structure-board{position:relative;min-width:260px}
+.structure-board>svg{position:absolute;inset:0;color:var(--muted)}.structure-board line,.structure-board path:not(marker path){stroke:var(--muted);stroke-width:2;fill:none}.structure-board text{fill:var(--muted);font:13px Consolas,monospace}
+.structure-node{position:absolute;width:76px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.structure-node>small{font-size:.61rem;line-height:1.25;overflow-wrap:anywhere}.structure-node>b{font:700 1rem Consolas,monospace}.structure-node.checking{background:var(--check);border-color:var(--check-border)}.structure-node.changing{background:var(--change);border-color:var(--change-border)}.structure-node.done{background:var(--done);border-color:var(--done-border)}
+.structure-empty{padding:25px;color:var(--muted)}.structure-panel caption{text-align:left;color:var(--muted);font-weight:700;padding:16px 0 8px}.structure-panel table{min-width:280px}.structure-panel th,.structure-panel td{padding:9px}
+.network-lesson .lesson-section>p{overflow-wrap:anywhere}
+@media(max-width:480px){.network-lesson .lesson-hero h1{font-size:clamp(2rem,10vw,2.5rem);overflow-wrap:anywhere}}

@@ -25,11 +25,11 @@
     { name: 'Trees', note: 'Meet data with branches.', topics: [
       ['binary-trees', 'Binary trees & traversals', true], ['bst', 'Binary search trees', true],
       ['avl', 'AVL trees', true], ['red-black', 'Red-Black trees', true], ['b-trees', 'B & B+ trees', true],
-      ['heaps', 'Heaps & priority queues', true], ['tries', 'Tries'],
-      ['segment-tree', 'Segment tree'], ['fenwick-tree', 'Fenwick tree']
+      ['heaps', 'Heaps & priority queues', true], ['tries', 'Tries', true],
+      ['segment-tree', 'Segment tree', true], ['fenwick-tree', 'Fenwick tree', true]
     ] },
     { name: 'Graphs', note: 'Connect cities, friends, and ideas.', topics: [
-      ['graph-representations', 'Graph representations'], ['bfs', 'Breadth-first search (BFS)'],
+      ['graph-representations', 'Graph representations', true], ['bfs', 'Breadth-first search (BFS)', true],
       ['dfs', 'Depth-first search (DFS)'], ['cycle-detection', 'Cycle detection'],
       ['topological-sort', 'Topological sort'], ['bipartite', 'Bipartite check'],
       ['dijkstra', 'Dijkstra'], ['bellman-ford', 'Bellman-Ford'], ['floyd-warshall', 'Floyd-Warshall'],
