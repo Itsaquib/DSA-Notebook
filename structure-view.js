@@ -14,9 +14,9 @@
     const markerId=player.root.id+'-arrow';const defs=svg('defs',{}),marker=svg('marker',{id:markerId,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'});marker.append(svg('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'currentColor'}));defs.append(marker);drawing.append(defs);
     for(const edge of step.view.edges){const a=map.get(edge.from),b=map.get(edge.to);if(!a||!b)continue;let line;
       if(a===b)line=svg('path',{d:`M ${a.x-20} ${a.y-25} C ${a.x-70} ${a.y-65},${a.x+70} ${a.y-65},${a.x+20} ${a.y-25}`});
-      else{const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,offset=edge.directed?38:30;line=svg('line',{x1:a.x+dx/len*30,y1:a.y+dy/len*30,x2:b.x-dx/len*offset,y2:b.y-dy/len*offset});}
+      else{const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,offset=edge.directed?38:30,startX=a.x+dx/len*30,startY=a.y+dy/len*30,endX=b.x-dx/len*offset,endY=b.y-dy/len*offset;line=edge.bend?svg('path',{d:`M ${startX} ${startY} Q ${(a.x+b.x)/2-dy/len*edge.bend} ${(a.y+b.y)/2+dx/len*edge.bend} ${endX} ${endY}`}):svg('line',{x1:startX,y1:startY,x2:endX,y2:endY});}
       if(edge.directed)line.setAttribute('marker-end',`url(#${markerId})`);if(edge.dashed)line.setAttribute('stroke-dasharray','5 4');drawing.append(line);
-      if(edge.label){const text=svg('text',{x:(a.x+b.x)/2+6,y:(a.y+b.y)/2-5});text.textContent=edge.label;drawing.append(text);}
+      if(edge.label){const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,bend=(edge.bend||0)/2;const text=svg('text',{x:a===b?a.x+40:(a.x+b.x)/2+6-dy/len*bend,y:a===b?a.y-42:(a.y+b.y)/2-5+dx/len*bend});text.textContent=edge.label;drawing.append(text);}
     }board.append(drawing);
     for(const n of step.view.nodes){const cell=document.createElement('div');cell.className='structure-node '+(n.state||'');cell.dataset.nodeId=n.id;cell.style.left=(n.x-38)+'px';cell.style.top=(n.y-30)+'px';cell.setAttribute('aria-label',n.id+': '+n.text+'; '+n.meta);const id=document.createElement('small'),value=document.createElement('b'),meta=document.createElement('small');id.textContent=n.id;value.textContent=n.text;meta.textContent=n.meta;cell.append(id,value,meta);board.append(cell);}
     if(!step.view.nodes.length){const empty=document.createElement('p');empty.className='structure-empty';empty.textContent='Empty structure · no data nodes';board.append(empty);}
