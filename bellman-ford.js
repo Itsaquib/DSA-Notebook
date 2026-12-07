@@ -106,7 +106,7 @@ def bellman_ford(n, edges, source, target=None, layered=MODE):
     const affected = Array(n).fill(false), queue = [], seeds = [], improvements = [];
     let passes = 0, scans = 0, relaxations = 0, copied = 0, detection_scans = 0, propagation_scans = 0, head = 0, changes = 0, current = null, changed = null, phase = 'initialize', context = '', path = null, path_status = 'disabled', status = [], distance = [];
     const r = L.recorder(mode, codes, g, 'Directed signed graph · tentative estimates, then classified route costs');
-    const display = row => row.map(d => d === Infinity ? 'None' : d === 'unbounded' ? '−∞' : String(d));
+    const display = row => row.map(d => d === 'unbounded' ? '−∞' : K.py(d === Infinity ? null : d));
     function emit(line, caption, finished = false) {
       const row = phase === 'relax' ? nextDist : dist, parents = phase === 'relax' ? nextParent : parent;
       const result = {distance, status, parent, path, path_status, affected, seeds, passes, scans, relaxations, copied, detection_scans, propagation_scans, improvements};

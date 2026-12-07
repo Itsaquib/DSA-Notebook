@@ -57,5 +57,4 @@ else{
  const run=spawnSync(python,[path.join(__dirname,'bellman-ford-python.py')],{input:JSON.stringify(payload),encoding:'utf8',maxBuffer:8*1024*1024});
  if(run.error)throw run.error;
  process.stdout.write(run.stdout||'');process.stderr.write(run.stderr||'');assert.equal(run.status,0);
- console.log(`${traces.length} Bellman-Ford traces and ${checks} JavaScript invariants passed.`);
 }

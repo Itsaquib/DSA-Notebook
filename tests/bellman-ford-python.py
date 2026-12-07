@@ -1,5 +1,5 @@
 """Exact displayed Python, independent signed-route answers, and solved-problem oracles."""
-import collections, contextlib, copy, heapq, html, io, itertools, json, pathlib, random, re, sys
+import contextlib, copy, heapq, html, io, json, pathlib, random, re, sys
 data=json.load(sys.stdin); checks=0
 def check(value):
     global checks
