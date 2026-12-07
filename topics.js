@@ -32,13 +32,13 @@
       ['graph-representations', 'Graph representations', true], ['bfs', 'Breadth-first search (BFS)', true],
       ['dfs', 'Depth-first search (DFS)', true], ['cycle-detection', 'Cycle detection', true],
       ['topological-sort', 'Topological sort', true], ['bipartite', 'Bipartite check', true],
-      ['dijkstra', 'Dijkstra', true], ['bellman-ford', 'Bellman-Ford', true], ['floyd-warshall', 'Floyd-Warshall'],
-      ['zero-one-bfs', '0-1 BFS'], ['a-star', 'A* search'], ['union-find', 'Union-Find'],
-      ['kruskal', 'Kruskal'], ['prim', 'Prim'], ['scc', 'Strongly connected components'],
-      ['bridges', 'Bridges & articulation points']
+      ['dijkstra', 'Dijkstra', true], ['bellman-ford', 'Bellman-Ford', true], ['floyd-warshall', 'Floyd-Warshall', true],
+      ['zero-one-bfs', '0-1 BFS', true], ['a-star', 'A* search', true], ['union-find', 'Union-Find', true],
+      ['kruskal', 'Kruskal', true], ['prim', 'Prim', true], ['scc', 'Strongly connected components', true],
+      ['bridges', 'Bridges & articulation points', true]
     ] },
     { name: 'Problem-solving techniques', note: 'Build a toolkit for unfamiliar questions.', topics: [
-      ['divide-conquer', 'Divide and conquer'], ['backtracking', 'Backtracking'], ['greedy', 'Greedy'],
+      ['divide-conquer', 'Divide and conquer', true], ['backtracking', 'Backtracking', true], ['greedy', 'Greedy'],
       ['dp-1d', 'Dynamic programming: 1D'], ['dp-grid', 'DP: grids'], ['dp-knapsack', 'DP: knapsack'],
       ['dp-lcs', 'DP: longest common subsequence'], ['dp-edit-distance', 'DP: edit distance'],
       ['dp-lis', 'DP: longest increasing subsequence'], ['dp-interval', 'DP: intervals'],
