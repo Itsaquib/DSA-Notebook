@@ -32,7 +32,7 @@
       ['graph-representations', 'Graph representations', true], ['bfs', 'Breadth-first search (BFS)', true],
       ['dfs', 'Depth-first search (DFS)', true], ['cycle-detection', 'Cycle detection', true],
       ['topological-sort', 'Topological sort', true], ['bipartite', 'Bipartite check', true],
-      ['dijkstra', 'Dijkstra', true], ['bellman-ford', 'Bellman-Ford'], ['floyd-warshall', 'Floyd-Warshall'],
+      ['dijkstra', 'Dijkstra', true], ['bellman-ford', 'Bellman-Ford', true], ['floyd-warshall', 'Floyd-Warshall'],
       ['zero-one-bfs', '0-1 BFS'], ['a-star', 'A* search'], ['union-find', 'Union-Find'],
       ['kruskal', 'Kruskal'], ['prim', 'Prim'], ['scc', 'Strongly connected components'],
       ['bridges', 'Bridges & articulation points']
