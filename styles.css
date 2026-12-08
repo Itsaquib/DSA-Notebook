@@ -170,3 +170,11 @@ body[data-page="maps"] .two-column>*{min-width:0}
 .structure-empty{padding:25px;color:var(--muted)}.structure-panel caption{text-align:left;color:var(--muted);font-weight:700;padding:16px 0 8px}.structure-panel table{min-width:280px}.structure-panel th,.structure-panel td{padding:9px}
 .network-lesson .lesson-section>p{overflow-wrap:anywhere}
 @media(max-width:480px){.network-lesson .lesson-hero h1{font-size:clamp(2rem,10vw,2.5rem);overflow-wrap:anywhere}}
+
+/* DP/state tables scroll independently; values stay readable on narrow screens. */
+.pattern-table-scroll { max-height: 430px; overflow: auto; }
+.pattern-table { min-width: max-content; width: 100%; }
+.pattern-table td { min-width: 42px; text-align: center; font-family: var(--font-mono, monospace); }
+.pattern-table td.checking { background: var(--check-bg, #fff4b0); color: #554400; box-shadow: inset 0 0 0 2px #ceaa00; }
+.pattern-table td.changing { background: var(--change-bg, #ffe0e0); color: #7b1720; box-shadow: inset 0 0 0 2px #d65d68; }
+.pattern-table td.done { background: var(--done-bg, #d9f3e3); color: #125329; box-shadow: inset 0 0 0 2px #26904e; }

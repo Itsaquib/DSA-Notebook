@@ -38,15 +38,15 @@
       ['bridges', 'Bridges & articulation points', true]
     ] },
     { name: 'Problem-solving techniques', note: 'Build a toolkit for unfamiliar questions.', topics: [
-      ['divide-conquer', 'Divide and conquer', true], ['backtracking', 'Backtracking', true], ['greedy', 'Greedy'],
-      ['dp-1d', 'Dynamic programming: 1D'], ['dp-grid', 'DP: grids'], ['dp-knapsack', 'DP: knapsack'],
-      ['dp-lcs', 'DP: longest common subsequence'], ['dp-edit-distance', 'DP: edit distance'],
-      ['dp-lis', 'DP: longest increasing subsequence'], ['dp-interval', 'DP: intervals'],
-      ['dp-tree', 'DP: trees'], ['dp-bitmask', 'DP: bitmasks'], ['dp-digit', 'DP: digits'],
-      ['bit-manipulation', 'Bit manipulation'], ['math-gcd', 'Math: GCD'], ['math-sieve', 'Math: sieve'],
-      ['math-modular', 'Math: modular arithmetic'], ['math-fast-power', 'Math: fast power'],
-      ['math-combinatorics', 'Math: combinatorics'], ['kmp', 'String matching: KMP'],
-      ['rabin-karp', 'String matching: Rabin-Karp'], ['z-algorithm', 'String matching: Z-algorithm'],
+      ['divide-conquer', 'Divide and conquer', true], ['backtracking', 'Backtracking', true], ['greedy', 'Greedy', true],
+      ['dp-1d', 'Dynamic programming: 1D', true], ['dp-grid', 'DP: grids', true], ['dp-knapsack', 'DP: knapsack', true],
+      ['dp-lcs', 'DP: longest common subsequence', true], ['dp-edit-distance', 'DP: edit distance', true],
+      ['dp-lis', 'DP: longest increasing subsequence', true], ['dp-interval', 'DP: intervals', true],
+      ['dp-tree', 'DP: trees', true], ['dp-bitmask', 'DP: bitmasks', true], ['dp-digit', 'DP: digits', true],
+      ['bit-manipulation', 'Bit manipulation', true], ['math-gcd', 'Math: GCD', true], ['math-sieve', 'Math: sieve', true],
+      ['math-modular', 'Math: modular arithmetic', true], ['math-fast-power', 'Math: fast power', true],
+      ['math-combinatorics', 'Math: combinatorics', true], ['kmp', 'String matching: KMP', true],
+      ['rabin-karp', 'String matching: Rabin-Karp', true], ['z-algorithm', 'String matching: Z-algorithm', true],
       ['manacher', 'String matching: Manacher']
     ] },
     { name: 'Interview patterns', note: 'Recognize the shape of a solution.', topics: [
