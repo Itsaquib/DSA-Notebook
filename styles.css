@@ -178,3 +178,9 @@ body[data-page="maps"] .two-column>*{min-width:0}
 .pattern-table td.checking { background: var(--check-bg, #fff4b0); color: #554400; box-shadow: inset 0 0 0 2px #ceaa00; }
 .pattern-table td.changing { background: var(--change-bg, #ffe0e0); color: #7b1720; box-shadow: inset 0 0 0 2px #d65d68; }
 .pattern-table td.done { background: var(--done-bg, #d9f3e3); color: #125329; box-shadow: inset 0 0 0 2px #26904e; }
+
+/* Readable reasoning and schedule records in the final preparation labs. */
+.batch-player .final-prose-lane>.array-stage{max-height:410px;overflow:auto;align-items:stretch;padding-right:4px}
+.batch-player .final-prose-lane .array-cell{flex:1 1 100%;min-width:0;max-width:none;text-align:left}
+.batch-player .final-prose-lane .array-cell b{font:500 .9rem/1.5 var(--font-body,Arial,sans-serif);padding:10px;overflow-wrap:anywhere}
+#study-plan-8-player .animation-lane:first-child:not(.final-prose-lane) .array-cell,#study-plan-12-player .animation-lane:first-child:not(.final-prose-lane) .array-cell{min-width:86px;flex-basis:86px;max-width:140px}

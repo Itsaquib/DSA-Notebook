@@ -47,22 +47,22 @@
       ['math-modular', 'Math: modular arithmetic', true], ['math-fast-power', 'Math: fast power', true],
       ['math-combinatorics', 'Math: combinatorics', true], ['kmp', 'String matching: KMP', true],
       ['rabin-karp', 'String matching: Rabin-Karp', true], ['z-algorithm', 'String matching: Z-algorithm', true],
-      ['manacher', 'String matching: Manacher']
+      ['manacher', 'String matching: Manacher', true]
     ] },
     { name: 'Interview patterns', note: 'Recognize the shape of a solution.', topics: [
-      ['two-pointers', 'Two pointers'], ['sliding-window', 'Sliding window'],
-      ['fast-slow', 'Fast & slow pointers'], ['prefix-sum', 'Prefix sum'],
-      ['merge-intervals', 'Merge intervals'], ['cyclic-sort', 'Cyclic sort'],
-      ['list-reversal', 'Linked list reversal'], ['monotonic-stack', 'Monotonic stack'],
-      ['monotonic-queue', 'Monotonic queue'], ['top-k', 'Top-K'], ['two-heaps', 'Two heaps'],
-      ['k-way-merge', 'K-way merge'], ['line-sweep', 'Line sweep']
+      ['two-pointers', 'Two pointers', true], ['sliding-window', 'Sliding window', true],
+      ['fast-slow', 'Fast & slow pointers', true], ['prefix-sum', 'Prefix sum', true],
+      ['merge-intervals', 'Merge intervals', true], ['cyclic-sort', 'Cyclic sort', true],
+      ['list-reversal', 'Linked list reversal', true], ['monotonic-stack', 'Monotonic stack', true],
+      ['monotonic-queue', 'Monotonic queue', true], ['top-k', 'Top-K', true], ['two-heaps', 'Two heaps', true],
+      ['k-way-merge', 'K-way merge', true], ['line-sweep', 'Line sweep', true]
     ] },
     { name: 'Advanced & final prep', note: 'Connect the pieces. Practice speaking clearly.', topics: [
-      ['lru', 'LRU cache'], ['lfu', 'LFU cache'], ['skip-list', 'Skip list'],
-      ['bloom-filter', 'Bloom filter'], ['sparse-table', 'Sparse table'],
-      ['mock-interviews', 'Mock interviews'], ['thinking-aloud', 'Thinking out loud'],
-      ['cheat-sheet', 'Master cheat sheet'], ['study-plan-8', '8-week study plan'],
-      ['study-plan-12', '12-week study plan']
+      ['lru', 'LRU cache', true], ['lfu', 'LFU cache', true], ['skip-list', 'Skip list', true],
+      ['bloom-filter', 'Bloom filter', true], ['sparse-table', 'Sparse table', true],
+      ['mock-interviews', 'Mock interviews', true], ['thinking-aloud', 'Thinking out loud', true],
+      ['cheat-sheet', 'Master cheat sheet', true], ['study-plan-8', '8-week study plan', true],
+      ['study-plan-12', '12-week study plan', true]
     ] }
   ];
   const topics = groups.flatMap((group, groupIndex) => group.topics.map(([id, title, ready = false]) =>
